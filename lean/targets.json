@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-010141-920D-AhanjidehEkimYildizTriangleFreeSizeConjecture64",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every pair of integers $d\\ge 2$ and $m\\ge 1$, let $f_{\\mathcal M}(d,m)$ be the maximum number of edges of a finite triangle-free simple undirected graph with maximum degree at most $d$ and matching number at most $m$. Write $m=kZ(d)+r$, where $k,r$ are nonnegative integers and $0\\le r<Z(d)$. The conjecture asserts that\n\n$$\nf_{\\mathcal M}(d,m)=\n\\begin{cases}\ndm+k\\lfloor d/2\\rfloor, & r<d,\\\\\ndm+k\\lfloor d/2\\rfloor+r-d+1, & r\\ge d.\n\\end{cases}\n$$",
+          "title": "Ahanjideh–Ekim–Yıldız Conjecture 6.4 on the maximum size of triangle-free graphs",
+          "value": "Determines the exact maximum number of edges in a triangle-free graph under simultaneous maximum-degree and matching-number bounds. The formula expresses the extremum in terms of the least matching number of a factor-critical graph with the specified degrees."
+        },
+        "zh": {
+          "statement": "对任意整数 $d\\ge 2$ 和 $m\\ge 1$，令 $f_{\\mathcal M}(d,m)$ 为最大度至多为 $d$、匹配数至多为 $m$ 的有限无三角无向简单图的最大边数。令 $m=kZ(d)+r$，其中 $k,r$ 是非负整数且 $0\\le r<Z(d)$。猜想断言\n\n$$\nf_{\\mathcal M}(d,m)=\n\\begin{cases}\ndm+k\\lfloor d/2\\rfloor, & r<d,\\\\\ndm+k\\lfloor d/2\\rfloor+r-d+1, & r\\ge d.\n\\end{cases}\n$$",
+          "title": "Ahanjideh、Ekim 与 Yıldız 猜想 6.4：无三角图的最大边数",
+          "value": "确定同时受到最大度和匹配数限制的无三角图的最大边数。公式以满足指定度数条件的因子临界图的最小匹配数表示这一极值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Milad Ahanjideh",
+          "Tınaz Ekim",
+          "Mehmet Akif Yıldız"
+        ],
+        "locator": "Section 6, Conjecture 6.4 on page 20. The graph conventions and the extremal function appear in Section 2 on pages 3–4. Definition 4.2 appears on page 8.",
+        "path": "README.md",
+        "prior_credit": "Milad Ahanjideh, Tınaz Ekim, and Mehmet Akif Yıldız proposed Conjecture 6.4 in their 2022 preprint. In the same paper they proved the formula on the parameter ranges of Theorem 5.1.",
+        "revision": "8b428b316acf67e5bef6779fe3d3ba142011bf03",
+        "sha256": "669ed6d4d580b95f9ff58e5b77d6c3c20d5adbd53b73bac430fa2db8495dfea6"
+      },
+      "state": "preparing",
+      "target_digest": "174b53b58eff184ae5cbf2ebd83861dfc27929a30a8ef589762811c403e02336"
+    }
+  }
 }
