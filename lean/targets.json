@@ -24,6 +24,30 @@
           "value": "确定同时受到最大度和匹配数限制的无三角图的最大边数。公式以满足指定度数条件的因子临界图的最小匹配数表示这一极值。"
         }
       },
+      "review": {
+        "boundary_cases": "d = 2 和 m = 1 纳入。m 为 Z(d) 的倍数时 r = 0，进入第一段。r = d 若满足 r < Z(d) 则进入第二段并增加一条边。r < d 时没有 r−d 的截断减法。",
+        "correspondence": {
+          "conclusion": "IsGreatest 断言两段公式给出的数在可行边数集合中且是该集合的上界。因此能检验该值可达到以及所有合格图都满足上界。",
+          "correspondence": "Fin n 允许给任意有限顶点集重新标号。匹配边数取 sSup，合格阈值匹配数取 sInf，商和余数用自然数除法及取模。两段公式逐项对应 dm、k⌊d/2⌋ 和第二段的 r−d+1。",
+          "definitions": "第 2 节的 f𝓜 是最大度与匹配数分别受 d、m 约束的无三角简单图的最大边数。定义 4.2 的 Z(d) 在非空无三角因子临界图上取最小匹配数，并随 d 的奇偶要求正则或近正则。",
+          "hypotheses": "d 与 m 分别遍历至少为 2 与 1 的整数。合格图逐点满足度数上界、全图满足匹配数上界并且无三角形。计算 Z(d) 时另外施加逐点删去后存在完美匹配的条件以及奇偶度数条件。",
+          "reviewer": "site-review-0GnAJhN4IG6CpFZ5NT-lDGgTFbWCuCUrwUtZbYmBS5Q",
+          "scope": "冻结命题覆盖原作者的全称猜想 6.4。定理 5.1 支持其注明的参数范围。文中以猜想 6.1 为前提的推导提供条件性论证。猜想 6.5 的固定声明只计算部分奇数度的 Z(d)。",
+          "source_statement": "arXiv:2207.02271v1 第 20 页猜想 6.4 要求，对所有 d ≥ 2、m ≥ 1，按 m 除以 Z(d) 的余数与 d 的大小关系给出 f𝓜(d,m) 的两段闭式。原文第 17 页说明这是将定理 5.1 的公式推广至全部剩余情形。"
+        },
+        "dependencies": "依赖原文第 2 节、第 4 节定义 4.2 及阈值存在性。Lean 片段只导入 Mathlib。复核方法为同版源码和字节摘要的静态核对。",
+        "domains": "d、m、k、r、z 及边数均用自然数表示。d ≥ 2 和 m ≥ 1 对应论文中 Z(d) 的定义域和 f𝓜 的正参数约定。n 遍历自然数以涵盖任意有限阶。",
+        "evidence": {
+          "audit_sha256": "91383b6db10909ac3a86cd6f6a306067e1de8bcca92c37ea6a5bf3a2851d818a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "303ae1d3d9807e07aa76fbcab50638a1b2064f3ee23ace25765333231c68217d"
+        },
+        "nonvacuity": "命题 4.3 和推论 4.4 给出每个 d ≥ 2 的阈值见证，且引理 4.6 给出 Z(d) ≥ d。空匹配给出匹配候选，d 星给出可行图。极大匹配的端点覆盖所有边，因此任一可行图的边数至多 2dm。",
+        "preparer": "site-publication-7663eefe6bcfd778ea73f9b8283d77827a80dc93",
+        "reviewer": "site-review-0GnAJhN4IG6CpFZ5NT-lDGgTFbWCuCUrwUtZbYmBS5Q",
+        "source_sha256": "866003347cfcb7ff903471be47b414a1566dcf1660bd94f378c1e6e5935f5ccb",
+        "target_digest": "174b53b58eff184ae5cbf2ebd83861dfc27929a30a8ef589762811c403e02336"
+      },
       "source": {
         "authors": [
           "Milad Ahanjideh",
@@ -36,7 +60,7 @@
         "revision": "7663eefe6bcfd778ea73f9b8283d77827a80dc93",
         "sha256": "866003347cfcb7ff903471be47b414a1566dcf1660bd94f378c1e6e5935f5ccb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "174b53b58eff184ae5cbf2ebd83861dfc27929a30a8ef589762811c403e02336"
     }
   }
