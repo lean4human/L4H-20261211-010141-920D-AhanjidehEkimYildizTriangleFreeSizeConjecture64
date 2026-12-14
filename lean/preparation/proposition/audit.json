@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "d 等于二或 m 等于一时仍在量词内。第 8 页定理 4.1 另行处理 d 等于一。",
+      "clause": "parameter-domain",
+      "conclusion": "每个合格参数对均须满足随后给出的 IsGreatest 结论和分段公式。",
+      "definitions": "d 是最大度上界，m 是匹配数上界，互相独立并都以自然数表示。",
+      "dependencies": "第 2 节规定正参数，定义 4.2 规定 d 至少为二，定理 5.1 与第 6 节说明推广范围。",
+      "hypotheses": "两条蕴含式限制 d 至少为二且 m 至少为一，完全覆盖原文对参数的要求。",
+      "nonvacuity": "例如 d 等于二、m 等于一满足前提且有二星作为合法图，范围有实际对象。",
+      "quantifiers": "两个自然数全称变量按顺序为 d 和 m，分别遍历原作者所指的所有允许参数。",
+      "scope_and_credit": "原作者询问全部允许参数。第 17 页说明的剩余区间也在该对全称量词内。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "没有边时只有空匹配，最大匹配边数为零。非空匹配按边数计量。",
+      "clause": "matching-number",
+      "conclusion": "sSup 取匹配可达到的最大边数，作为阈值定义和可行图限制中共同使用的匹配数。",
+      "definitions": "Sym2 表示无序边。边集成员条件和端点有限集两两不交精确刻画图上的匹配。",
+      "dependencies": "与第 2 节对 matching 和 matching number 的定义相同，借助 Mathlib 的无序对及有限集。",
+      "hypotheses": "M 的每条边属于原图且非对角。Pairwise 条件施于两条不同边的端点集合。",
+      "nonvacuity": "空匹配总是候选。任何匹配的势至多是 Fin n 的无序边数，所取上确界可达到。",
+      "quantifiers": "对每个自然数 n 及 Fin n 上的图 G，遍历能由某个有限边集 M 达到的自然数 i。",
+      "scope_and_credit": "量度允许所有匹配。原作者第 3 页定义的 ν(G) 由同一个表达式用于两种图类。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "孤立顶点不影响边数或匹配数，删除它们保持约束。允许零顶点也只贡献已有的零边数。",
+      "clause": "feasible-graphs",
+      "conclusion": "可行边数集合收录且只收录满足上述限制的有限图所实际达到的边数。",
+      "definitions": "SimpleGraph 给出无向无环简单图，CliqueFree 3 刻画无三角，edgeSet.ncard 统计无序边。",
+      "dependencies": "第 2 节第 3–4 页定义了原图类和 f𝓜。三顶点完全子图总是诱导的，所以 CliqueFree 3 等同原文约定。",
+      "hypotheses": "每个顶点的度至多为 d，整图匹配数至多为 m，且三条约束同时成立。",
+      "nonvacuity": "单顶点无边图给出零边数。m ≥ 1 时 d 星也给出正边数并符合两个上界。",
+      "quantifiers": "给定 d 与 m 后，边数候选量化任意自然数 n 及 Fin n 上的简单图 G。",
+      "scope_and_credit": "适用于所有合格图。原文关于极值图去掉孤立顶点的约定不改变任何可达到的边数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单顶点删去后允许空完美匹配，但该图无法满足 d ≥ 2 时的度数条件。",
+      "clause": "factor-criticality",
+      "conclusion": "候选图逐点删去后都满足原文的完美匹配条件，从而具备定义 4.2 所需的因子临界性。",
+      "definitions": "G.induce ({v}ᶜ) 实现删点，Subgraph.IsPerfectMatching 要求匹配覆盖诱导图的全部顶点。",
+      "dependencies": "第 2 节给出逐顶点删除定义以及 |V(G)| = 2ν(G)+1 的推论，后者也明确图须非空。",
+      "hypotheses": "0 < n 排除零顶点载体上删点条件的空真，CliqueFree 3 实施无三角限制。",
+      "nonvacuity": "原文命题 4.3 给出满足完整阈值条件的实例。非空限定不会排除这些见证。",
+      "quantifiers": "对候选非空图的每个顶点 v，分别存在 G 在该点补集上诱导图的一个完美匹配子图。",
+      "scope_and_credit": "因子临界性只约束 Z(d) 的候选图。全文极值所用的可行图依旧只受原文三个条件限制。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "最小允许 d 等于二而采用偶数分支，最小允许奇数 d 等于三且 d−1 为二，不涉及自然数截断。",
+      "clause": "threshold",
+      "conclusion": "z 是定义 4.2 的 Z(d)，可供分段公式使用。候选图的匹配数由 matchingNumber n G = i 指定。",
+      "definitions": "z 用 sInf 表示最小匹配数。奇数分支存在一个指定顶点 w，另以全称式规定所有其他顶点的度为 d。",
+      "dependencies": "定义 4.2 决定被极小化的量，奇偶条件中的正则与近正则来自第 2 节。引理 4.6 保证该阈值正。",
+      "hypotheses": "偶数分支要求 d-正则。奇数分支要求 w 的度为 d−1，其他点度为 d，因此 w 唯一。",
+      "nonvacuity": "命题 4.3 与推论 4.4 提供候选图，保证 sInf 为已达到的最小元。引理 4.6 确保 z ≥ d。",
+      "quantifiers": "每个允许的 d 都在所有 n 和有限图上收集可达到的匹配数 i，然后对该集合取最小值。",
+      "scope_and_credit": "阈值对所有 d ≥ 2 定义。猜想 6.5 的奇数大度数阈值等式可用于计算部分 z 值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m 小于 z 时 k 等于零且 r 等于 m。m 等于 z 时 k 等于一且 r 等于零。",
+      "clause": "quotient-remainder",
+      "conclusion": "将唯一的商和余数代入原公式与将满足分解的任意非负整数 k、r 代入等价。",
+      "definitions": "m / z 是自然数商，m % z 是余数。z 对应作者定义的最小阈值 Z(d)。",
+      "dependencies": "依赖推论 4.4、引理 4.6 和正除数的欧几里得除法，直接匹配第 20 页开头的分解。",
+      "hypotheses": "在允许的 d 下 z 为正，故自然数除法恒等式给出 m = k z + r 且 0 ≤ r < z。",
+      "nonvacuity": "z 有实际见证并至少为 d，排除了自然数对零作除法所得的约定值。",
+      "quantifiers": "每个已固定的 d、m 对各有唯一的非负商 k 与非负余数 r，两者由 z 决定。",
+      "scope_and_credit": "原作者以任意允许 m 表述，商余计算既适用于小于阈值的情形也适用于任意多个完整阈值块。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "r = 0 落在第一支。若 r = d 可出现，则第二支中 r−d 等于零，额外项恰为一。",
+      "clause": "piecewise-formula",
+      "conclusion": "两支分别给出 dm+k⌊d/2⌋ 与 dm+k⌊d/2⌋+(r−d)+1，逐项保留原式。",
+      "definitions": "自然数 d / 2 等于向下取整的 d/2。d * m 与 k * (d / 2) 分别对应论文的两个公共项。",
+      "dependencies": "对照第 20 页猜想 6.4 的两支及定理 5.1 的同一公式，中英文冻结题面均保留两个关系符和取整。",
+      "hypotheses": "条件 r < d 对应第一段，其补集 r ≥ d 对应第二段。第二段减法在 r ≥ d 下与整数减法一致。",
+      "nonvacuity": "第 4 节的阈值见证保证 r 可计算。以 d=4、Z(4)=5 为例，m=1 和 m=4 分别进入两支。",
+      "quantifiers": "公式对于每个给定 d、m 按唯一余数选取一个分支，两支覆盖余数的每一种合法取值。",
+      "scope_and_credit": "猜想 6.1 在 7 ≤ d < m < Z(d) 对应 k=0、r=m 的子范围。冻结公式还覆盖全部其他参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "公式落在任一余数分支时都保留取到性与上界两个要求，等号边界也按第二段检验。",
+      "clause": "attained-maximum",
+      "conclusion": "能证明此断言便给出完整的边数极值等式。否证可由超出该值的图，或该值无法取到来建立。",
+      "definitions": "IsGreatest 同时要求指定的数属于可行集合，以及集合中的每个数都小于等于它。",
+      "dependencies": "第 2 节以 edge-extremal 图的边数定义 f𝓜。有限自然数集合有唯一最大值并由合格图取到。",
+      "hypotheses": "取到性和上界使用同一个由无三角性、度数和匹配数约束所确定的候选集合。",
+      "nonvacuity": "集合非空且有界。极大匹配端点覆盖所有边，至多 2m 个端点各有至多 d 条边，故上界为 2dm。",
+      "quantifiers": "每个 d、m 上对全体可行边数给出上界，并存在一个可行图实现公式声称的边数。",
+      "scope_and_credit": "第 20 页问的是最大边数的数值。冻结目标完整保留作者的等式和全部参数。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "303ae1d3d9807e07aa76fbcab50638a1b2064f3ee23ace25765333231c68217d",
+  "repository": "lean4human/L4H-20261211-010141-920D-AhanjidehEkimYildizTriangleFreeSizeConjecture64",
+  "reviewer_operation": "site-review-0GnAJhN4IG6CpFZ5NT-lDGgTFbWCuCUrwUtZbYmBS5Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文第 20 页猜想 6.4 明确给出欲检验的两段等式。第 2 节、定义 4.2 及第 17 页说明固定了极值函数、阈值和参数范围。第 8 页命题 4.3 与第 10 页推论 4.4 保证阈值存在，第 11 页引理 4.6 保证阈值为正。因而除法分解唯一，候选边数非空且有界，冻结命题的 IsGreatest 对全部 d ≥ 2、m ≥ 1 同时验证公式上界及其可达到性。命题的证明会确立原猜想，否证会推翻原猜想。定理 5.1 的已证参数以及猜想 6.1 的条件性推导均保留原范围。当前管理回读与冻结 README 的双语题名、题面、归功相符。两种语言的公式通过同版 KaTeX 核验。登记为原始猜想具有准确版本、作者、年份、页码及已证部分的归功。",
+  "source_digest": "866003347cfcb7ff903471be47b414a1566dcf1660bd94f378c1e6e5935f5ccb",
+  "target_id": "proposition"
+}
