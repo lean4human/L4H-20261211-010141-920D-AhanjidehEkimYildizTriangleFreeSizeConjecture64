@@ -33,8 +33,8 @@
         "locator": "Section 6, Conjecture 6.4 on page 20. The graph conventions and the extremal function appear in Section 2 on pages 3–4. Definition 4.2 appears on page 8.",
         "path": "README.md",
         "prior_credit": "Milad Ahanjideh, Tınaz Ekim, and Mehmet Akif Yıldız proposed Conjecture 6.4 in their 2022 preprint. In the same paper they proved the formula on the parameter ranges of Theorem 5.1.",
-        "revision": "8b428b316acf67e5bef6779fe3d3ba142011bf03",
-        "sha256": "669ed6d4d580b95f9ff58e5b77d6c3c20d5adbd53b73bac430fa2db8495dfea6"
+        "revision": "7663eefe6bcfd778ea73f9b8283d77827a80dc93",
+        "sha256": "866003347cfcb7ff903471be47b414a1566dcf1660bd94f378c1e6e5935f5ccb"
       },
       "state": "preparing",
       "target_digest": "174b53b58eff184ae5cbf2ebd83861dfc27929a30a8ef589762811c403e02336"
