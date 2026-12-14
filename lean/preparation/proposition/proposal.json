@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every pair of integers $d\\ge 2$ and $m\\ge 1$",
+      "id": "parameter-domain",
+      "lean_fragment": "∀ (d m : ℕ), 2 ≤ d → 1 ≤ m →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matching is a set of edges with pairwise disjoint endpoints. The matching number is the largest number of edges in a matching.",
+      "id": "matching-number",
+      "lean_fragment": "    let matchingNumber := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n      sSup { i : ℕ | ∃ M : Finset (Sym2 (Fin n)),\n        M.card = i ∧\n          (∀ e ∈ M, e ∈ G.edgeSet ∧ ¬ e.IsDiag) ∧\n          (M : Set (Sym2 (Fin n))).Pairwise (fun e f => Disjoint e.toFinset f.toFinset) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite triangle-free simple undirected graph with maximum degree at most $d$ and matching number at most $m$",
+      "id": "feasible-graphs",
+      "lean_fragment": "    let feasibleEdgeCounts := fun (d m : ℕ) =>\n      { e : ℕ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        G.CliqueFree 3 ∧ (∀ v : Fin n, G.degree v ≤ d) ∧\n          matchingNumber n G ≤ m ∧ G.edgeSet.ncard = e }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A perfect matching covers every vertex. A nonempty graph is factor-critical if deleting any one vertex leaves a graph with a perfect matching.",
+      "id": "factor-criticality",
+      "lean_fragment": "        0 < n ∧ G.CliqueFree 3 ∧\n          (∀ v : Fin n, ∃ M : (G.induce ({v}ᶜ : Set (Fin n))).Subgraph,\n            M.IsPerfectMatching) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $d\\ge 2$, $Z(d)$ is the least matching number of a finite triangle-free factor-critical simple graph that is $d$-regular when $d$ is even and almost $d$-regular when $d$ is odd. In the almost $d$-regular case, exactly one vertex has degree $d-1$ and every other vertex has degree $d$.",
+      "id": "threshold",
+      "lean_fragment": "    let admissibleMatchingNumbers := fun (d : ℕ) =>\n      { i : ℕ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        0 < n ∧ G.CliqueFree 3 ∧\n          (∀ v : Fin n, ∃ M : (G.induce ({v}ᶜ : Set (Fin n))).Subgraph,\n            M.IsPerfectMatching) ∧\n          (if Even d then G.IsRegularOfDegree d\n           else ∃ w : Fin n, G.degree w = d - 1 ∧ ∀ v : Fin n, v ≠ w → G.degree v = d) ∧\n          matchingNumber n G = i }\n    let feasibleEdgeCounts := fun (d m : ℕ) =>\n      { e : ℕ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        G.CliqueFree 3 ∧ (∀ v : Fin n, G.degree v ≤ d) ∧\n          matchingNumber n G ≤ m ∧ G.edgeSet.ncard = e }\n    ∀ (d m : ℕ), 2 ≤ d → 1 ≤ m →\n      let z := sInf (admissibleMatchingNumbers d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $m=kZ(d)+r$, where $k,r$ are nonnegative integers and $0\\le r<Z(d)$.",
+      "id": "quotient-remainder",
+      "lean_fragment": "      let z := sInf (admissibleMatchingNumbers d)\n      let k := m / z\n      let r := m % z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf_{\\mathcal M}(d,m)=\n\\begin{cases}\ndm+k\\lfloor d/2\\rfloor, & r<d,\\\\\ndm+k\\lfloor d/2\\rfloor+r-d+1, & r\\ge d.\n\\end{cases}\n$$",
+      "id": "piecewise-formula",
+      "lean_fragment": "        (if r < d then d * m + k * (d / 2)\n         else d * m + k * (d / 2) + (r - d) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the maximum number of edges",
+      "id": "attained-maximum",
+      "lean_fragment": "IsGreatest (feasibleEdgeCounts d m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7663eefe6bcfd778ea73f9b8283d77827a80dc93",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition encodes the graph classes, both parameters and both branches, and expresses the proposed edge count as an attained maximum.",
+      "credit": "Milad Ahanjideh, Tınaz Ekim and Mehmet Akif Yıldız proposed Conjecture 6.4 in arXiv:2207.02271v1 (2022), page 20. Their Theorem 5.1 proves the same formula on the parameter ranges stated on pages 14–15.",
+      "motivation": "Bounding both maximum degree and matching number makes the edge maximum finite. The conjecture asks how that maximum depends on the quotient and remainder obtained from the smallest matching number of a triangle-free factor-critical graph with the prescribed degrees.",
+      "statement": "For every pair of integers $d\\ge 2$ and $m\\ge 1$, let $f_{\\mathcal M}(d,m)$ be the maximum number of edges of a finite triangle-free simple undirected graph with maximum degree at most $d$ and matching number at most $m$. Write $m=kZ(d)+r$, where $k,r$ are nonnegative integers and $0\\le r<Z(d)$. The conjecture asserts that\n\n$$\nf_{\\mathcal M}(d,m)=\n\\begin{cases}\ndm+k\\lfloor d/2\\rfloor, & r<d,\\\\\ndm+k\\lfloor d/2\\rfloor+r-d+1, & r\\ge d.\n\\end{cases}\n$$",
+      "title": "Ahanjideh–Ekim–Yıldız Conjecture 6.4 on the maximum size of triangle-free graphs"
+    },
+    "zh": {
+      "contribution": "Lean 命题刻画原文的图类、两个参数和两段公式，并用最大元断言同时表达边数上界及其可达到性。",
+      "credit": "Milad Ahanjideh、Tınaz Ekim 与 Mehmet Akif Yıldız 于 2022 年在 arXiv:2207.02271v1 第 20 页提出猜想 6.4，并在第 14–15 页定理 5.1 中证明了相应参数范围的公式。",
+      "motivation": "同时限制最大度和匹配数使边数有上界。猜想用满足指定度数条件的无三角因子临界图的最小匹配数作除数，通过商和余数给出最大边数。",
+      "statement": "对任意整数 $d\\ge 2$ 和 $m\\ge 1$，令 $f_{\\mathcal M}(d,m)$ 为最大度至多为 $d$、匹配数至多为 $m$ 的有限无三角无向简单图的最大边数。令 $m=kZ(d)+r$，其中 $k,r$ 是非负整数且 $0\\le r<Z(d)$。猜想断言\n\n$$\nf_{\\mathcal M}(d,m)=\n\\begin{cases}\ndm+k\\lfloor d/2\\rfloor, & r<d,\\\\\ndm+k\\lfloor d/2\\rfloor+r-d+1, & r\\ge d.\n\\end{cases}\n$$",
+      "title": "Ahanjideh、Ekim 与 Yıldız 猜想 6.4：无三角图的最大边数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-010141-920D-AhanjidehEkimYildizTriangleFreeSizeConjecture64",
+  "review_scope": {
+    "boundary_cases": "d = 2 和 m = 1 纳入。m 为 Z(d) 的倍数时 r = 0，进入第一段。r = d 若满足 r < Z(d) 则进入第二段并增加一条边。r < d 时没有 r−d 的截断减法。",
+    "correspondence": {
+      "conclusion": "IsGreatest 断言两段公式给出的数在可行边数集合中且是该集合的上界。因此能检验该值可达到以及所有合格图都满足上界。",
+      "correspondence": "Fin n 允许给任意有限顶点集重新标号。匹配边数取 sSup，合格阈值匹配数取 sInf，商和余数用自然数除法及取模。两段公式逐项对应 dm、k⌊d/2⌋ 和第二段的 r−d+1。",
+      "definitions": "第 2 节的 f𝓜 是最大度与匹配数分别受 d、m 约束的无三角简单图的最大边数。定义 4.2 的 Z(d) 在非空无三角因子临界图上取最小匹配数，并随 d 的奇偶要求正则或近正则。",
+      "hypotheses": "d 与 m 分别遍历至少为 2 与 1 的整数。合格图逐点满足度数上界、全图满足匹配数上界并且无三角形。计算 Z(d) 时另外施加逐点删去后存在完美匹配的条件以及奇偶度数条件。",
+      "reviewer": "site-review-0GnAJhN4IG6CpFZ5NT-lDGgTFbWCuCUrwUtZbYmBS5Q",
+      "scope": "冻结命题覆盖原作者的全称猜想 6.4。定理 5.1 支持其注明的参数范围。文中以猜想 6.1 为前提的推导提供条件性论证。猜想 6.5 的固定声明只计算部分奇数度的 Z(d)。",
+      "source_statement": "arXiv:2207.02271v1 第 20 页猜想 6.4 要求，对所有 d ≥ 2、m ≥ 1，按 m 除以 Z(d) 的余数与 d 的大小关系给出 f𝓜(d,m) 的两段闭式。原文第 17 页说明这是将定理 5.1 的公式推广至全部剩余情形。"
+    },
+    "dependencies": "依赖原文第 2 节、第 4 节定义 4.2 及阈值存在性。Lean 片段只导入 Mathlib。复核方法为同版源码和字节摘要的静态核对。",
+    "domains": "d、m、k、r、z 及边数均用自然数表示。d ≥ 2 和 m ≥ 1 对应论文中 Z(d) 的定义域和 f𝓜 的正参数约定。n 遍历自然数以涵盖任意有限阶。",
+    "nonvacuity": "命题 4.3 和推论 4.4 给出每个 d ≥ 2 的阈值见证，且引理 4.6 给出 Z(d) ≥ d。空匹配给出匹配候选，d 星给出可行图。极大匹配的端点覆盖所有边，因此任一可行图的边数至多 2dm。",
+    "preparer": "site-publication-7663eefe6bcfd778ea73f9b8283d77827a80dc93",
+    "reviewer": "site-review-0GnAJhN4IG6CpFZ5NT-lDGgTFbWCuCUrwUtZbYmBS5Q",
+    "source_sha256": "866003347cfcb7ff903471be47b414a1566dcf1660bd94f378c1e6e5935f5ccb",
+    "target_digest": "174b53b58eff184ae5cbf2ebd83861dfc27929a30a8ef589762811c403e02336"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Milad Ahanjideh",
+      "Tınaz Ekim",
+      "Mehmet Akif Yıldız"
+    ],
+    "locator": "Section 6, Conjecture 6.4 on page 20. The graph conventions and the extremal function appear in Section 2 on pages 3–4. Definition 4.2 appears on page 8.",
+    "path": "README.md",
+    "prior_credit": "Milad Ahanjideh, Tınaz Ekim, and Mehmet Akif Yıldız proposed Conjecture 6.4 in their 2022 preprint. In the same paper they proved the formula on the parameter ranges of Theorem 5.1.",
+    "revision": "7663eefe6bcfd778ea73f9b8283d77827a80dc93",
+    "sha256": "866003347cfcb7ff903471be47b414a1566dcf1660bd94f378c1e6e5935f5ccb"
+  },
+  "source_digest": "866003347cfcb7ff903471be47b414a1566dcf1660bd94f378c1e6e5935f5ccb",
+  "sources": {
+    "README.md": {
+      "sha256": "866003347cfcb7ff903471be47b414a1566dcf1660bd94f378c1e6e5935f5ccb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    let matchingNumber := fun (n : ℕ) (G : SimpleGraph (Fin n)) =>\n      sSup { i : ℕ | ∃ M : Finset (Sym2 (Fin n)),\n        M.card = i ∧\n          (∀ e ∈ M, e ∈ G.edgeSet ∧ ¬ e.IsDiag) ∧\n          (M : Set (Sym2 (Fin n))).Pairwise (fun e f => Disjoint e.toFinset f.toFinset) }\n    let admissibleMatchingNumbers := fun (d : ℕ) =>\n      { i : ℕ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        0 < n ∧ G.CliqueFree 3 ∧\n          (∀ v : Fin n, ∃ M : (G.induce ({v}ᶜ : Set (Fin n))).Subgraph,\n            M.IsPerfectMatching) ∧\n          (if Even d then G.IsRegularOfDegree d\n           else ∃ w : Fin n, G.degree w = d - 1 ∧ ∀ v : Fin n, v ≠ w → G.degree v = d) ∧\n          matchingNumber n G = i }\n    let feasibleEdgeCounts := fun (d m : ℕ) =>\n      { e : ℕ | ∃ (n : ℕ) (G : SimpleGraph (Fin n)),\n        G.CliqueFree 3 ∧ (∀ v : Fin n, G.degree v ≤ d) ∧\n          matchingNumber n G ≤ m ∧ G.edgeSet.ncard = e }\n    ∀ (d m : ℕ), 2 ≤ d → 1 ≤ m →\n      let z := sInf (admissibleMatchingNumbers d)\n      let k := m / z\n      let r := m % z\n      IsGreatest (feasibleEdgeCounts d m)\n        (if r < d then d * m + k * (d / 2)\n         else d * m + k * (d / 2) + (r - d) + 1)\n",
+    "state": "preparing",
+    "target_digest": "174b53b58eff184ae5cbf2ebd83861dfc27929a30a8ef589762811c403e02336"
+  },
+  "target_id": "proposition"
+}
